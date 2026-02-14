@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>IDOR</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h2>Insecure Direct Object Reference (IDOR)</h2>
+        <p>Click on a profile to view details. Then try changing the ID parameter in the URL.</p>
+
+        <div class="list-group">
+            <a th:each="u : ${users}" th:href="@{/vuln/idor/profile(id=${u.id})}"
+                class="list-group-item list-group-item-action">
+                View Profile for <span th:text="${u.username}"></span> (ID: <span th:text="${u.id}"></span>)
+            </a>
+        </div>
+
+        <div class="mt-4" th:if="${userProfile}">
+            <div class="card">
+                <div class="card-header">User Profile</div>
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${userProfile.username}"></h5>
+                    <p class="card-text">Email: <span th:text="${userProfile.email}"></span></p>
+                    <p class="card-text text-danger"><strong>Sensitive Data:</strong> <span
+                            th:text="${userProfile.sensitiveData}"></span></p>
+                    <p class="card-text">Balance: $<span th:text="${userProfile.balance}"></span></p>
+                    <p class="card-text text-muted">ID: <span th:text="${userProfile.id}"></span></p>
+                </div>
+            </div>
+            <div class="alert alert-warning mt-2">
+                Notice the URL: <code>/vuln/idor/profile?id=<span th:text="${userProfile.id}"></span></code>. Try
+                changing it!
+            </div>
+        </div>
+
+        <a href="/" class="btn btn-secondary mt-3">Back to Home</a>
+    </div>
+</body>
+
+</html>

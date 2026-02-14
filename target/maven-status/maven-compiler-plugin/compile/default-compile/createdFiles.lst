@@ -1,0 +1,10 @@
+com\bugbounty\app\controller\VulnerableController.class
+com\bugbounty\app\repository\FeedbackRepository.class
+com\bugbounty\app\model\UserEntity.class
+com\bugbounty\app\model\FeedbackEntity.class
+com\bugbounty\app\util\DataLoader.class
+com\bugbounty\app\BugBountyApplication.class
+com\bugbounty\app\service\CustomUserDetailsService.class
+com\bugbounty\app\controller\HomeController.class
+com\bugbounty\app\config\SecurityConfig.class
+com\bugbounty\app\repository\UserRepository.class
